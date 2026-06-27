@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="معهد الأستاذة هديل الطائي - نقدم أحدث طرق التدريس والملازم الحصرية لضمان تفوق الطلاب في جميع المواد الدراسية.">
+    <title>معهد الاستاذة هديل الطائي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* لوحة ألوان غامقة مريحة جداً للعين */
+        :root {
+            --bg-color: #0f172a;      /* أزرق داكن جداً للخلفية */
+            --card-bg: #1e293b;       /* أزرق رمادي للبطاقات */
+            --primary-color: #38bdf8; /* أزرق سماوي للعناصر التفاعلية */
+            --primary-hover: #0284c7; /* لون أغمق عند التفاعل */
+            --text-color: #f8fafc;    /* أبيض ناصع للنصوص الرئيسية */
+            --text-muted: #94a3b8;    /* رمادي فاتح للنصوص الثانوية */
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, #1e293b 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #1e293b 0%, transparent 40%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* حركات إظهار الواجهات */
+        .view {
+            display: none;
+            opacity: 0;
+        }
+        
+        .view.active {
+            display: block;
+            animation: zoomFadeIn var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes zoomFadeIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* نصوص وأزرار */
+        h1.title { 
+            font-size: 3.5rem; 
+            margin-bottom: 50px; 
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+        }
+        
+        h2.section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-family: 'Cairo', sans-serif;
+            width: 220px;
+            display: block;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+        
+        .btn:hover { 
+            background-color: var(--primary-hover); 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+            margin: 0 auto;
+        }
+        
+        .btn-secondary:hover { 
+            background-color: var(--primary-color); 
+            color: #0f172a; 
+        }
+        
+        /* لتوسيط أزرار الرجوع في الواجهات الأخرى */
+        .view > .btn-secondary, .view > .btn {
+            margin-top: 20px;
+        }
+
+        /* الأيقونات الاجتماعية */
+        .social-icons {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+        
+        .social-icons a {
+            background: var(--card-bg);
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            transition: all var(--transition-speed);
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .social-icons a:hover { 
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateY(-8px) rotate(360deg); 
+        }
+
+        /* واجهة المواد - التصميم الدائري التفاعلي */
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .subject-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            width: 150px;
+        }
+
+        .subject-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .img-container {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, transparent, transparent);
+            transition: all var(--transition-speed);
+            margin-bottom: 15px;
+        }
+
+        .subject-item:hover .img-container {
+            background: linear-gradient(45deg, var(--primary-color), #818cf8);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .subject-item img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 4px solid var(--bg-color);
+            transition: all var(--transition-speed);
+        }
+
+        .subject-item h3 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            transition: color var(--transition-speed);
+        }
+
+        .subject-item:hover h3 {
+            color: var(--primary-color);
+        }
+
+        /* واجهة الأساتذة */
+        .teachers-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .teacher-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .teacher-card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+        }
+
+        .teacher-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary-color);
+            padding: 5px;
+        }
+
+        .teacher-card h3 { color: #fff; font-size: 1.5rem; margin-bottom: 10px; }
+        .teacher-card h4 { color: var(--primary-color); margin-bottom: 15px; font-weight: normal; }
+        .teacher-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* واجهات البطاقات (لماذا نحن / موقعنا) */
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+        }
+
+        .presentation-slide {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 4px solid transparent;
+        }
+        
+        .presentation-slide.show { 
+            opacity: 1; 
+            transform: translateX(0); 
+        }
+
+        .presentation-slide:hover {
+            border-right-color: var(--primary-color);
+            background: #233045;
+        }
+
+        .presentation-slide i { 
+            font-size: 3.5rem; 
+            color: var(--primary-color);
+            background: rgba(56, 189, 248, 0.1);
+            width: 80px; height: 80px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .presentation-slide div { text-align: right; flex: 1; }
+        .presentation-slide h3 { margin: 0 0 10px; font-size: 1.4rem; color: #fff; }
+        .presentation-slide p { margin: 0; color: var(--text-muted); line-height: 1.7; font-size: 1.1rem; }
+        
+        /* ========================================= */
+        /* استعلامات الوسائط (Media Queries) للهواتف */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1.title { 
+                font-size: 2.2rem; 
+                margin-bottom: 30px; 
+            }
+            
+            h2.section-title {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .subjects-grid {
+                gap: 20px;
+            }
+            
+            .subject-item {
+                width: 120px;
+            }
+            
+            .img-container {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 10px;
+            }
+            
+            .presentation-slide {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+                gap: 15px;
+            }
+            
+            .presentation-slide div { 
+                text-align: center; 
+            }
+            
+            .presentation-slide i {
+                width: 70px;
+                height: 70px;
+                font-size: 2.8rem;
+            }
+            
+            .teacher-card {
+                width: 100%;
+                max-width: 320px;
+                padding: 20px;
+            }
+            
+            .social-icons {
+                margin-top: 40px;
+                gap: 15px;
+            }
+            
+            .social-icons a {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- الواجهة الرئيسية -->
+        <div id="home-view" class="view active">
+            <h1 class="title">معهد الأستاذة هديل الطائي</h1>
+            
+            <!-- تم تجميع الأزرار هنا لتنسيقها بشكل أفضل -->
+            <div class="buttons-group">
+                <button class="btn" onclick="switchView('subjects-view')">الكادر والمواد</button>
+                <button class="btn btn-secondary" onclick="openWhyUs()">لماذا نحن؟</button>
+                <button class="btn btn-secondary" onclick="openLocation()">موقعنا </button>
+            </div>
+
+            <div class="social-icons">
+                <a href="https://hus45687-crypto.github.io/Hadeel1/" target="_blank" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://t.me/hadeelaltaee3" target="_blank" title="تيليجرام"><i class="fab fa-telegram-plane"></i></a>
+                <a href="tel:+9647828761032" title="اتصل بنا"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+
+        <!-- واجهة المواد -->
+        <div id="subjects-view" class="view">
+            <h2 class="section-title">المواد الدراسية</h2>
+            <div class="subjects-grid">
+                
+                <div class="subject-item" onclick="showTeacherView('math', 'الرياضيات')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/QjqPShzd/image.jpg" alt="رياضيات">
+                    </div>
+                    <h3>الرياضيات</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('physics', 'الفيزياء')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/MDybKmhK/image.jpg" alt="فيزياء">
+                    </div>
+                    <h3>الفيزياء</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('chemistry', 'الكيمياء')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/21kyvRzx/image.jpg" alt="كيمياء">
+                    </div>
+                    <h3>الكيمياء</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('biology', 'الأحياء')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/xSJRFgkh/image.jpg" alt="أحياء">
+                    </div>
+                    <h3>الأحياء</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('arabic', 'اللغة العربية')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/GfPfmrJq/image.jpg" alt="عربي">
+                    </div>
+                    <h3>اللغة العربية</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('english', 'اللغة الإنجليزية')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/tPMHLsmB/image.jpg" alt="انجليزي">
+                    </div>
+                    <h3>اللغة الإنجليزية</h3>
+                </div>
+
+                <div class="subject-item" onclick="showTeacherView('history', 'التربية الاسلامية')">
+                    <div class="img-container">
+                        <img src="https://i.ibb.co/84ghDj92/image.jpg" alt="التربية الاسلامية">
+                    </div>
+                    <h3>التربية الإسلامية</h3>
+                </div>
+
+            </div>
+            <button class="btn btn-secondary" onclick="switchView('home-view')">العودة للرئيسية</button>
+        </div>
+
+        <!-- واجهة الأساتذة -->
+        <div id="teacher-view" class="view">
+            <h2 class="section-title" id="teacher-view-title">كادر تدريس المادة</h2>
+            <div class="teachers-wrapper" id="teachers-wrapper"></div>
+            <button class="btn" onclick="switchView('subjects-view')">العودة للمواد</button>
+            <button class="btn btn-secondary" onclick="switchView('home-view')">الرئيسية</button>
+        </div>
+
+        <!-- واجهة لماذا نحن -->
+        <div id="why-us-view" class="view">
+            <h2 class="section-title">لماذا تختار معهدنا؟</h2>
+            
+            <div class="presentation-container">
+                <div class="presentation-slide" id="slide1">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <div>
+                        <h3>أسلوب وطريقة التدريس</h3>
+                        <p>نعتمد أحدث الطرق التفاعلية في تبسيط المعلومة لضمان الفهم العميق للطلاب بعيداً عن التلقين التقليدي، لنصنع بيئة دراسية ممتعة وفعالة.</p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" id="slide2">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h3>الالتزام التام بالوقت</h3>
+                        <p>نحترم وقت الطالب، ونلتزم بإنهاء المناهج في مواعيدها المحددة مع تخصيص أوقات كافية للمراجعة الشاملة والاختبارات المكثفة قبل الامتحانات النهائية.</p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" id="slide3">
+                    <i class="fas fa-book-open"></i>
+                    <div>
+                        <h3>محتوى تعليمي رائد</h3>
+                        <p>نقدم ملازم وملخصات حصرية مصممة باحترافية، واختبارات دورية مطابقة للأنماط الوزارية الحديثة لضمان تفوق الطالب وحصوله على أعلى الدرجات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" onclick="switchView('home-view')">العودة للرئيسية</button>
+        </div>
+
+        <!-- واجهة موقعنا وأوقات الدوام (الواجهة الجديدة) -->
+        <div id="location-view" class="view">
+            <h2 class="section-title">موقعنا </h2>
+            
+            <div class="presentation-container">
+                
+                <div class="presentation-slide" id="loc-slide1">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>موقع المعهد</h3>
+                        <p>لعراق - [ : الديوانية - الدغارة - حي العسكري - قرب مشتل حي العسكري]</p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" id="loc-slide2">
+                    <i class="fas fa-calendar-day"></i>
+                    <div>
+                        <h3>أيام الدوام</h3>
+                        <p>نستقبل طلابنا من <strong>يوم السبت إلى يوم الخميس</strong><br> (يوم الجمعة عطلة رسمية)</p>
+                    </div>
+                </div>
+
+                <div class="presentation-slide" id="loc-slide3">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>اوقات التواجد </h3>
+                        <!-- يمكنك تعديل الأوقات حسب جدول المعهد الحقيقي -->
+                        <p>مفتوح يوميا من الساعة<strong>8:00 صباحاً</strong> وحتى الساعة <strong>8:00 مساءً</strong></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="btn btn-secondary" onclick="switchView('home-view')">العودة للرئيسية</button>
+        </div>
+
+    </div>
+
+    <script>
+        // بيانات الأساتذة
+        const teachersData = {
+            'math': [
+                { name: 'الاستاذ قاسم نوام', degree: 'بكلوريوس', desc: 'خبرة في تبسيط أصعب المعادلات وتدريب الطلاب على الأنماط الوزارية.', img: 'https://i.ibb.co/s9MQr0KF/image.jpg' },
+            
+            ],
+            'physics': [{ name: 'الاستاذ كرار حامد السعيدي', degree: 'بكالوريوس', desc: 'مقدم محتوى تفاعلي يشرح القوانين الفيزيائية بربطها بالواقع العملي لتسهيل الحفظ والفهم.', img: 'https://i.ibb.co/LGhPBjL/image.jpg' }],
+            'chemistry': [{ name: 'الاستاذ حسن شبر', degree: 'بكالوريوس', desc: 'أستاذ متميز في فك شفرات المعادلات الكيميائية وتقديم ملخصات تضمن الدرجة الكاملة.', img: 'https://i.ibb.co/PvkZmQqq/image.jpg' }],
+            'biology': [{ name: 'الاستاذ علي نديم', degree: 'ماجستير', desc: 'يعتمد أسلوب الرسم التوضيحي والمخططات الذهنية لتسهيل مادة الأحياء.', img: 'https://i.ibb.co/sv78hH8s/image.jpg' }],
+            'arabic': [{ name: 'الاستاذة هديل الطائي', degree: 'بكالوريوس', desc: 'خبيرة في قواعد اللغة والأدب، تصنع من النصوص المعقدة متعة ذهنية وسهولة مطلقة.', img: 'https://i.ibb.co/ycvprqzq/image.jpg' }],
+            'english': [{ name: 'الاستاذ محمد كاطع الشيباوي', degree: 'بكالوريوس', desc: 'مدرب لغة محترف يركز على القطع الخارجية والقواعد بأسلوب عصري حديث.', img: 'https://i.ibb.co/Rk2WyYTf/image.jpg' }],
+            'history': [{ name: 'الاستاذة سهام عواد العوادي', degree: 'بكالوريوس', desc: 'تسرد المادة كقصة ممتعة تترسخ في الذاكرة دون الحاجة للحفظ العشوائي.', img: 'https://i.ibb.co/MJFhxzQ/image.jpg' }]
+        };
+
+        // دالة التنقل بين الواجهات
+        function switchView(viewId) {
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            const targetView = document.getElementById(viewId);
+            targetView.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // دالة فتح قسم لماذا نحن
+        function openWhyUs() {
+            switchView('why-us-view');
+            const slides = document.querySelectorAll('#why-us-view .presentation-slide');
+            slides.forEach(slide => slide.classList.remove('show'));
+            
+            setTimeout(() => document.getElementById('slide1').classList.add('show'), 150);
+            setTimeout(() => document.getElementById('slide2').classList.add('show'), 450);
+            setTimeout(() => document.getElementById('slide3').classList.add('show'), 750);
+        }
+
+        // دالة فتح قسم موقعنا وأوقات الدوام
+        function openLocation() {
+            switchView('location-view');
+            const slides = document.querySelectorAll('#location-view .presentation-slide');
+            slides.forEach(slide => slide.classList.remove('show'));
+            
+            setTimeout(() => document.getElementById('loc-slide1').classList.add('show'), 150);
+            setTimeout(() => document.getElementById('loc-slide2').classList.add('show'), 450);
+            setTimeout(() => document.getElementById('loc-slide3').classList.add('show'), 750);
+        }
+
+        // دالة إظهار واجهة معلومات الأستاذ
+        function showTeacherView(subjectKey, subjectName) {
+            const wrapper = document.getElementById('teachers-wrapper');
+            const title = document.getElementById('teacher-view-title');
+            
+            wrapper.innerHTML = '';
+            const teachers = teachersData[subjectKey];
+            title.innerText = teachers.length > 1 ? `كادر تدريس ${subjectName}` : `أستاذ ${subjectName}`;
+            
+            teachers.forEach(teacher => {
+                const html = `
+                    <div class="teacher-card">
+                        <img src="${teacher.img}" alt="${teacher.name}">
+                        <h3>${teacher.name}</h3>
+                        <h4>${teacher.degree}</h4>
+                        <p>${teacher.desc}</p>
+                    </div>
+                `;
+                wrapper.innerHTML += html;
+            });
+
+            switchView('teacher-view');
+        }
+    </script>
+</body>
+</html>
